@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine? 💕</title>
+    <meta name="description" content="A heartfelt Valentine's proposal">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Fallback styles in case CSS file fails to load -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #FCE7F3 0%, #FFF7FB 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #1F2937;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 0 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #E11D48;
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: #E11D48;
+            border: 2px solid #E11D48;
+        }
+        
+        .yes-section {
+            display: none;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .yes-section.revealed {
+            display: block;
+        }
+    </style>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💕</text></svg>">
+</head>
+<body>
+    <!-- Background Hearts -->
+    <div class="floating-hearts" aria-hidden="true"></div>
+    
+    <!-- Music Toggle -->
+    <button class="music-toggle" id="musicToggle" type="button" aria-label="Toggle background music" style="position: fixed; top: 20px; right: 20px; z-index: 1000; background: var(--rose); color: white; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 1.2rem; cursor: pointer;">
+        🎵
+    </button>
+
+    
+    <!-- Hero Section -->
+    <main class="hero-section" id="heroSection">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Will you be my Valentine, my love?
+                    <span class="tagalog-subtitle"> </span>
+                </h1>
+                
+                <div class="button-container" id="buttonContainer">
+                    <button class="btn btn-primary" id="yesBtn" type="button">
+                        <span>Yes! 💕</span>
+                    </button>
+                    <button class="btn btn-outline evasive-btn" id="noBtn" type="button">
+                        <span>No</span>
+                    </button>
+                </div>
+                
+                <div class="scroll-hint" aria-hidden="true">
+                    <div class="heart-beat">💖</div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Yes Section (Hidden Initially) -->
+    <section class="yes-section" id="yesSection" aria-hidden="true">
+        <div class="container">
+            <!-- Love Letter -->
+            <div class="love-letter">
+                <div class="letter-header">
+                    <div class="confetti" aria-hidden="true"></div>
+                    <h2 class="confirmation-title">
+                        You said Yes! 🎉
+                        <span class="tagalog-subtitle">YES, syempre hindi ako papayag na NO! 🥰</span>
+                    </h2>
+                </div>
+                
+                <div class="letter-content">
+                    <div class="letter-paper">
+                        <div class="letter-date">February  2026</div>
+                        <div class="letter-salutation">My Love,</div>
+                        
+                        <div class="letter-body" id="letterBody">
+                            <!-- Letter content will be loaded from letter-content.txt -->
+                            <div class="loading-text">Loading your letter...</div>
+                        </div>
+                        
+                        <div class="letter-signature">
+                            <p>Forever yours,</p>
+                            <p class="signature-name">John-john💕</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="letter-actions">
+                    <button class="btn btn-primary" id="continueBtn" type="button">
+                        <span>Continue Our Story 💖</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Story Content (Hidden Initially) -->
+            <div class="story-content" id="storyContent" style="display: none;">
+            <div class="back-button-container">
+                <button class="btn btn-outline back-btn" id="backBtn" type="button">
+                    <span>← Back to Letter</span>
+                </button>
+            </div>
+            
+            <!-- Photo Gallery -->
+            <div class="photo-gallery">
+                <h3 class="section-title">Our Beautiful Moments</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="images/1.jpeg" alt="Our first photo together" loading="lazy">
+                        <div class="gallery-overlay">First Memories</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/2.jpeg" alt="Our first date" loading="lazy">
+                        <div class="gallery-overlay">First Date</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/3.jpeg" alt="A favorite moment together" loading="lazy">
+                        <div class="gallery-overlay">Favorite Moment</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/4.jpeg" alt="Recent happy moment" loading="lazy">
+                        <div class="gallery-overlay">Recent Joy</div>
+                    </div>
+                </div>
+            </div>
+            
+    
+            
+            <!-- Proposal Details -->
+            <div class="proposal-details">
+                <h3 class="section-title">What's Next? 💫</h3>
+                <div class="proposal-card">
+                    <div class="proposal-content">
+                        <h4>Our Special Valentine's Day</h4>
+                        <div class="proposal-info">
+                            <div class="info-item">
+                                <span class="info-icon">📅</span>
+                                <div>
+                                    <strong>Date | Time:</strong>
+                                    <p>February 14, 2026 | 12:00 PM</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-icon">📍</span>
+                                <div>
+                                    <strong>Where:</strong>
+                                    <p>Deli de San Honore</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-icon">✨</span>
+                                <div>
+                                    <strong>The Plan:</strong>
+                                    <p>A romantic evening filled with surprises, just for us. I've planned something special that celebrates our love and the beautiful future we're building together.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="closing-line">
+                            "Every love story is beautiful, but ours is my favorite." 💕
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Call to Actions -->
+            <div class="cta-section">
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" id="saveDate" type="button">
+                        <span>📅 Save the Date</span>
+                    </button>
+                    <a href="#" class="btn btn-outline" id="photoAlbum" target="_blank" rel="noopener">
+                        <span>📸 View Our Album</span>
+                    </a>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">
+                Made with love by <strong>John-john Pogi</strong> for <strong>My love - Rheleen Perello - Anglo</strong> 💕
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+</html>
